@@ -11,6 +11,7 @@ Create an HTML file and write the following to it, then run it in sciter.exe.
     var method = $(#method).value;
     var mode   = $(#mode).value;
     var hash   = $(#hash).value;
+
     event click $(#bEncrypt) {
         const key  = Botan.hash(hash, $(#key).value);
         const iv   = $(#nonce).value;
