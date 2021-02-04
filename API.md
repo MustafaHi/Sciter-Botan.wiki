@@ -10,7 +10,7 @@ The binding library API offers:
 2. [**Password Hashing (Argon2, Bcrypt)**](#Password)
 3. [**Encoding & Decoding (Base64, Hex)**](#Codec)
 4. [**Encrypting & Decrypting (AES, Twofish...)**](#Cipher)
-5. [**Other Utilites**](#Utilites)
+5. [**Other Utilities**](#Utilities)
 
 **!** The API is very data sensitive, invalid data may lead to crash
 
@@ -87,7 +87,7 @@ Botan.decipher(string: method, hex-string: data, hash-string: key, hex-string iv
 
 ---
 
-### Utilites
+### Utilities
 
 #### IV(nonce)
 method : https://botan.randombit.net/handbook/api_ref/block_cipher.html
