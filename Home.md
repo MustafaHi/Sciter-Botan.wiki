@@ -1,9 +1,9 @@
 # Sciter-Botan
 
-Sciter binding for [Botan crypto library](https://github.com/randombit/botan)
+Sciter binding for [Botan cryptography library](https://github.com/randombit/botan)
 
 
- Version : 1.0  
+ Version : 2.0  
 
  [API / Usage Guide](https://github.com/MustafaHi/Sciter-Botan/wiki/API)  
  [Setup Guide](https://github.com/MustafaHi/Sciter-Botan/wiki/Setup)  
