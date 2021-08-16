@@ -6,8 +6,10 @@ You can use [vcpkg](https://github.com/microsoft/vcpkg) to install Botan
 vcpkg install botan
 ```
 
-or follow the setup guide provided by botan
+or follow the setup guide provided by Botan
 https://botan.randombit.net/handbook/building.html
+
+---
 
 **Second.** Setup the library
 
@@ -40,5 +42,11 @@ Different methods
 
     Build.
 
+---
+
+**Third.** Include Script files
+
+JavaScript `botan.mjs`
+Tiscript `botan.tis`
 
 Make sure to have all binary files `botan.dll` and if created `sciter-botan.dll`, in the same folder as `sciter.dll`
