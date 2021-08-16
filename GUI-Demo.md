@@ -1,12 +1,10 @@
-Create an HTML file and write the following to it, then run it in sciter.exe.
+Create an HTML file and write the following to it, then run it in sciter.exe (Tiscript).
 
 ```html
 <html>
-<head>
-    <title>Sciter-Botan</title>
-</head>
+<title>Sciter-Botan</title>
 <script type="text/tiscript">
-    include library "sciter-botan";
+    include "botan.tis";
 
     var method = $(#method).value;
     var mode   = $(#mode).value;
@@ -18,7 +16,7 @@ Create an HTML file and write the following to it, then run it in sciter.exe.
         const data = $(#data).value;
 
         const Method = String.printf("%s/%s", method, mode);
-        var cipher   = Botan.cipher(Method, data, key, iv);
+        var cipher   = await Botan.cipher(Method, data, key, iv);
 
         debug cipher: cipher;
         $(#nonce).value = cipher.iv;
@@ -30,7 +28,7 @@ Create an HTML file and write the following to it, then run it in sciter.exe.
         const data = $(#data).value;
         
         const Method = String.printf("%s/%s", method, mode);
-        var decipher = Botan.decipher(Method, data, key, iv);
+        var decipher = await Botan.decipher(Method, data, key, iv);
         
         debug decipher: decipher;
         $(#data).value = decipher.data;
