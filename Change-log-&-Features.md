@@ -1,3 +1,12 @@
+___16-08-2021_ - [Update 01 - v2.0](https://github.com/MustafaHi/Sciter-Botan/commit/e3b79a7cbf55e2482b653a5ee0486f8fea16eb0e)__  
+
+- Thread for heavy tasks (password & cryptography)
+- JavaScript and Tiscript
+
+[Download Release 2.0](https://github.com/MustafaHi/Sciter-Botan/releases/tag/2.0)
+
+---
+
 ___04-02-2021_ - [Update 00 - v1.0](https://github.com/MustafaHi/Sciter-Botan/commit/7c6c194eb9f3b845ba13ebd808a4ea50471b3c7c)__  
 
 - Hash
