@@ -1,7 +1,9 @@
-This code will check if `Botan` is built in with application, otherwise include it from `sciter-botan` binary file.
+Include the script file:
+
 ```js
-if (!Botan) include library "sciter-botan"
+Botan.mjs || Botan.tis
 ```
+
 
 The binding library API offers:
 1. [**Hashing (SHA-256, MD5...)**](#Hash)
@@ -30,7 +32,7 @@ Generate password hashing using methods [argon, bcrypt] https://botan.randombit.
 
 **Generate** Methods : argon, bcrypt  
 ```js
-Botan.password("bcrypt", "data")
+await Botan.password("bcrypt", "data")
 ```
 **Return:** "$2a$12$dlkARcTc2dBCQjWb5tXIYOi0TtjXEzcFbPUDL.CqmOkpOmL3KXp5e"
 
@@ -38,7 +40,7 @@ Botan.password("bcrypt", "data")
 
 **Check** Methods : check-argon, check-bcrypt  
 ```js
-Botan.password("check-bcrypt", "data", "$2a$12$dlkARcTc2dBCQjWb5tXIYOi0TtjXEzcFbPUDL.CqmOkpOmL3KXp5e")
+await Botan.password("check-bcrypt", "data", "$2a$12$dlkARcTc2dBCQjWb5tXIYOi0TtjXEzcFbPUDL.CqmOkpOmL3KXp5e")
 ```
 **Return:** true
 
@@ -67,11 +69,12 @@ Botan.decode("base64", "ZGF0YQ==");
 
 **Encrypt**
 
-1. Key must of of specified length per method requirement, you should hash it.
-2. If IV(nonce) is provided it will be used to encrypt the data otherwise a new one is generated.
+1. Key must be of specified length per method requirement, you should hash it.
+2. If IV(nonce) is provided it will be used to encrypt the data, otherwise a new one is generated.
 
 ```js
-var crypto = Botan.cipher("AES-256/CBC", "data", Botan.hash("SHA-256", "key"));
+var crypto = await Botan.cipher("AES-256/CBC", "data", Botan.hash("SHA-256", "key"));
+
     crypto.data
     // Return: "6B3EBE861F24420F7FD5DCC4CF7CB0F3"
     crypto.iv
@@ -82,13 +85,13 @@ var crypto = Botan.cipher("AES-256/CBC", "data", Botan.hash("SHA-256", "key"));
 
 **Decrypt**
 
-1. Key must of of specified length per method requirement, you should hash it.
+1. Key must be of specified length per method requirement, you should hash it.
 2. IV(nonce) must be provided
 
 ```js
 // The same values returned from the previous sample now will be decrypted.
-var crypto = Botan.decipher("AES-256/CBC", "6B3EBE861F24420F7FD5DCC4CF7CB0F3",
-             Botan.hash("SHA-256", "key"), "C5B8CF8DFC4647318A65271DFE39CF52");
+var crypto = await Botan.decipher("AES-256/CBC", "6B3EBE861F24420F7FD5DCC4CF7CB0F3",
+                   Botan.hash("SHA-256", "key"), "C5B8CF8DFC4647318A65271DFE39CF52");
 
     crypto.data
     // Return: "data"
