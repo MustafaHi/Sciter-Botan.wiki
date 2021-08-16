@@ -1,8 +1,8 @@
 
-After you built the library include it:
+After you built the library include file:
 
 ```js
-if (!Botan) include library "sciter-botan"
+Botan.mjs || Botan.tis
 ```
 
 The binding library API offers:
@@ -32,13 +32,13 @@ Generate password hashing using methods [argon, bcrypt] https://botan.randombit.
 
 **Generate** Methods : argon, bcrypt  
 ```js
-Botan.password(string: method, string: data)
+await Botan.password(string: method, string: data)
 ```
 **Return:** String
 
 **Check** Methods : check-argon, check-bcrypt  
 ```js
-Botan.password(string: method, string: data, string: hash)
+await Botan.password(string: method, string: data, string: hash)
 ```
 **Return:** Boolean
 
@@ -67,21 +67,21 @@ Botan.decode(string: method, encoded-string: data);
 
 **Encrypt**
 
-1. Key must of of specified length per method requirement, you should hash it.
-2. If IV(nonce) is provided it will be used to encrypt the data otherwise a new one is generated.
+1. Key must be of specified length per method requirement, you should hash it.
+2. If IV(nonce) is provided it will be used to encrypt the data, otherwise a new one is generated.
 
 ```js
-Botan.cipher(string: method, string: data, hash-string: key [,hex-string: iv]);
+await Botan.cipher(string: method, string: data, hash-string: key [,hex-string: iv]);
 ```
 **Return:** Object with data and iv
 
 **Decrypt**
 
-1. Key must of of specified length per method requirement, you should hash it.
+1. Key must be of specified length per method requirement, you should hash it.
 2. IV(nonce) must be provided
 
 ```js
-Botan.decipher(string: method, hex-string: data, hash-string: key, hex-string iv)
+await Botan.decipher(string: method, hex-string: data, hash-string: key, hex-string iv)
 ```
 **Return:** Object with data and iv
 
