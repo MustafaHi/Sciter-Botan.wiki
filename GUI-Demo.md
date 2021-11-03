@@ -1,4 +1,5 @@
-Create an HTML file and write the following to it, then run it in sciter.exe (Tiscript).
+Create an HTML file and write the following to it, then run it in u/sciter (Tiscript & JavaScript).
+Make sure the binaries and files at the same path.
 
 ```html
 <html>
@@ -38,6 +39,38 @@ Create an HTML file and write the following to it, then run it in sciter.exe (Ti
     event change $(#mode)   { mode   = this.value; }
     event change $(#hash)   { hash   = this.value; }
 </script>
+<script type=module>
+	import * as Botan from "botan.mjs";
+	import { $ } from "@sciter";
+	
+	document.on("click", "#bEncrypt", async () => {
+		const key  = Botan.hash( $("#hash").value, $("#key").value );
+        const iv   = $("#nonce").value;
+        const data = $("#data").value;
+		
+		const Method = `${$("#method").value}/${$("#mode").value}`;
+		
+		const cipher = await Botan.cipher(Method, data, key, iv);
+		console.log(cipher);
+		
+		$("#nonce").value = cipher.iv;
+		$("#data").value  = cipher.data;
+		
+	});
+
+	document.on("click", "#bDecrypt", async () => {
+		const key  = Botan.hash( $("#hash").value, $("#key").value );
+        const iv   = $("#nonce").value;
+        const data = $("#data").value;
+		
+		const Method = `${$("#method").value}/${$("#mode").value}`;
+		
+		const decipher = await Botan.decipher(Method, data, key, iv);
+		console.log(decipher);
+		
+		$("#data").value = decipher.data;
+	});
+</script>
 <body>
     <button #bEncrypt>Encrypt</button>
     <button #bDecrypt>Decrypt</button>
@@ -57,7 +90,7 @@ Create an HTML file and write the following to it, then run it in sciter.exe (Ti
     </select>
     <input type="text" id="key" novalue="key">
     <input type="text" id="nonce" novalue="nonce | IV">
-    <textarea #data style="display:block; size:*;"></textarea>
+    <plaintext linenumbers #data></plaintext>
 </body>
 </html>
 ```
