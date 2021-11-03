@@ -81,7 +81,7 @@ await Botan.cipher(string: method, string: data, hash-string: key [,hex-string: 
 2. IV(nonce) must be provided
 
 ```js
-await Botan.decipher(string: method, hex-string: data, hash-string: key, hex-string iv)
+await Botan.decipher(string: method, hex-string: data, hash-string: key, hex-string: iv)
 ```
 **Return:** Object with data and iv
 
